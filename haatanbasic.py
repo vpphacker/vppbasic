@@ -3,20 +3,16 @@ import os
 import time
 import sys
 
-# Clear the terminal
+# Clear terminal
 os.system("clear")
 
-# Big clear ASCII Logo: HAATANBASIC
-print('''\033[92m
-██╗  ██╗ █████╗  █████╗ ████████╗ █████╗ ███╗  ██╗██████╗ ███████╗ ██████╗ 
-██║  ██║██╔══██╗██╔══██╗╚══██╔══╝██╔══██╗████╗ ██║██╔══██╗██╔════╝██╔════╝ 
-███████║██║  ██║██║  ╚═╝   ██║   ██║  ██║██╔██╗██║██║  ██║█████╗  ╚█████╗  
-██╔══██║██║  ██║██║  ██╗   ██║   ██║  ██║██║╚████║██║  ██║██╔══╝   ╚═══██╗ 
-██║  ██║╚█████╔╝╚█████╔╝   ██║   ╚█████╔╝██║ ╚███║██████╔╝███████╗██████╔╝ 
-╚═╝  ╚═╝ ╚════╝  ╚════╝    ╚═╝    ╚════╝ ╚═╝  ╚══╝╚═════╝ ╚══════╝╚═════╝  
-
-              \033[96m[ Tool: haatanbasic v2.0 | Developer: hatanhacker ]
-''')
+# Clear text logo
+print("\033[92m")
+print("=" * 50)
+print(" " * 18 + "HAATANBASIC")
+print("=" * 50 + "\n")
+print("Tool: haatanbasic v2.0")
+print("Developer: hatanhacker\n")
 
 # Slow print function
 def slowprint(s, delay=0.05):
@@ -25,7 +21,7 @@ def slowprint(s, delay=0.05):
         sys.stdout.flush()
         time.sleep(delay)
 
-# Tool info
+# Tool description
 print('''\033[96m
 +----------------------------------------+
 |      Basic Package Installer Tool      |
@@ -46,23 +42,44 @@ slowprint('''\033[93m
 [19] ruby        [20] macchanger  [21] host
 [22] dnsutils    [23] coreutils''')
 
-# Termux storage instruction
+# Storage access info
 slowprint('''\033[96m
 [00] To enable storage access in Termux, run:
 termux-setup-storage
 ''')
 
-# User input
-choice = input("\033[93mDo you want to install all packages? [y/n] : ").lower()
+# Ask user to continue
+choice = input("\033[93mDo you want to install all packages? [y/n] : ").strip().lower()
 
 if choice != 'y':
     print("\033[91mInstallation cancelled. No changes made.\033[0m")
     sys.exit()
 
-# Update & upgrade
+# Update system
 os.system("apt update && apt upgrade -y")
 
-# List of packages to install
+# List of packages
+packages = [
+    "python", "python2", "python-dev", "python3", "php", "java", "git",
+    "perl", "bash", "nano", "curl", "openssl", "openssh", "wget", "clang",
+    "nmap", "w3m", "hydra", "ruby", "macchanger", "host", "dnsutils", "coreutils"
+]
+
+# Install all
+os.system("apt install -y " + " ".join(packages))
+
+# Enable Termux storage
+os.system("termux-setup-storage")
+
+# Final message
+print("\n\033[95m" + "-" * 50)
+slowprint('''\033[95mInstallation complete!
+All selected packages have been successfully installed.
+Thank you for using haatanbasic.
+Developer: hatanhacker''')
+print("-" * 50)
+
+input("\n\033[92mPress Enter to exit... \033[0m")# List of packages to install
 packages = [
     "python", "python2", "python-dev", "python3", "php", "java", "git",
     "perl", "bash", "nano", "curl", "openssl", "openssh", "wget", "clang",
