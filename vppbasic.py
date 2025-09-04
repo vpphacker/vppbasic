@@ -3,106 +3,81 @@ import os
 import time
 import sys
 
+# تنظيف الشاشة
 os.system("clear")
 
-print('''\033[91m
-__     ______  ____    ____            _
-\ \   / /  _ \|  _ \  | __ )  __ _ ___(_) ___
- \ \ / /| |_) | |_) | |  _ \ / _` / __| |/ __|
-  \ V / |  __/|  __/  | |_) | (_| \__ \ | (__
-   \_/  |_|   |_|     |____/ \__,_|___/_|\___|
+# شعار مبسط
+print('''\033[92m
+ _   _       _              _                   
+| | | | __ _| |_ ___  _ __ | |__   ___ _ __ ___ 
+| |_| |/ _` | __/ _ \| '_ \| '_ \ / _ \ '__/ __|
+|  _  | (_| | || (_) | | | | | | |  __/ |  \__ \\
+|_| |_|\__,_|\__\___/|_| |_|_| |_|\___|_|  |___/
+
 ''')
-def slowprint(s):
-    for c in s + '\n' :
+
+# طباعة ببطء
+def slowprint(s, delay=0.05):
+    for c in s + '\n':
         sys.stdout.write(c)
         sys.stdout.flush()
-        time.sleep(5. / 100)
+        time.sleep(delay)
 
-print (''' \033[95m
-+--------------------------------------+
-| This Tool Install All Basic Packages |
-+--------------------------------------+
-| Coded By VPP Hacker | version : 2.0  |
-+--------------------------------------+''')
+# معلومات الأداة
+print('''\033[96m
++----------------------------------------+
+|      أداة تثبيت الحزم الأساسية         |
++----------------------------------------+
+|  المطور: hatanhacker     |  الإصدار: 2.0  |
+|         اسم الأداة: haatanbasic        |
++----------------------------------------+
+''')
 
-slowprint(''' \033[93m
-[01] python
-[02] python2
-[03] python-dev
-[04] python3
-[05] php
-[06] java
-[07] git
-[08] perl
-[09] bash
-[10] nano
-[11] curl
-[12] openssl
-[13] openssh
-[14] wget
-[15] clang
-[16] nmap
-[17] w3m
-[18] hydra
-[19] ruby
-[20] macchanger
-[21] host
-[22] dnsutils
-[23] coreutils ''')
+# قائمة الحزم
+slowprint('''\033[93m
+[01] python      [02] python2     [03] python-dev
+[04] python3     [05] php         [06] java
+[07] git         [08] perl        [09] bash
+[10] nano        [11] curl        [12] openssl
+[13] openssh     [14] wget        [15] clang
+[16] nmap        [17] w3m         [18] hydra
+[19] ruby        [20] macchanger  [21] host
+[22] dnsutils    [23] coreutils''')
+
+# إعداد التخزين في Termux
 slowprint('''\033[96m
-This Command for access Storage in Termux
-[00] termux-setup-storage''')
-print ("                                            ")
-choice = input("\033[93mDo You Want to Install All Packages [y/n] : ")
-if choice == 'n' : sys.exit()
-if choice == 'y' : os.system ("apt update")
-os.system ("atp upgrade -y")
-os.system ("apt install python -y")
-os.system ("apt install python2 -y")
-os.system ("apt install php -y")
-os.system ("apt install python-dev -y")
-os.system ("apt install python3 -y")
-os.system ("apt install java -y")
-os.system ("apt install git -y")
-os.system ("apt install perl -y")
-os.system ("apt install bash")
+[00] الأمر التالي لتفعيل التخزين في Termux:
+termux-setup-storage
+''')
 
-print ("wait for second and start hacking")
+# اختيار المستخدم
+choice = input("\033[93mهل ترغب في تثبيت جميع الحزم؟ [y/n] : ").lower()
 
-os.system ("apt install nano -y")
-os.system ("apt install curl -y")
-os.system ("apt install openssl -y")
-os.system ("apt install openssh -y")
-os.system ("apt install wget -y")
-os.system ("apt install clang -y")
-os.system ("apt install nmap -y")
-os.system ("apt install w3m -y")
-os.system ("apt install hydra -y")
+if choice != 'y':
+    print("\033[91mتم الإلغاء. لا شيء تم تثبيته.\033[0m")
+    sys.exit()
 
+# تحديث النظام
+os.system("apt update && apt upgrade -y")
 
-print ("""
-subscribe VPP Hacker """)
+# تثبيت الحزم دفعة واحدة
+packages = [
+    "python", "python2", "python-dev", "python3", "php", "java", "git",
+    "perl", "bash", "nano", "curl", "openssl", "openssh", "wget", "clang",
+    "nmap", "w3m", "hydra", "ruby", "macchanger", "host", "dnsutils", "coreutils"
+]
 
-os.system ("apt install ruby -y")
-os.system ("apt install macchanger -y")
-os.system ("apt install host -y")
-os.system ("apt install dnsutils -y")
-os.system ("apt install coreutils -y")
+install_cmd = "apt install -y " + " ".join(packages)
+os.system(install_cmd)
 
-print ("Allow the Button For Access the Storage in Termux")
+# تفعيل التخزين في Termux
+os.system("termux-setup-storage")
 
+# رسالة ختامية
+print("\n\033[95m+--------------------------------------------------+")
+slowprint('''\033[95m|      تم تثبيت جميع الحزم بنجاح على جهازك        |
+|      شكراً لاستخدامك أداة haatanbasic            |
+|          المطور: hatanhacker                     |''')
+print("+--------------------------------------------------+")
 
-os.system ("termux-setup-storage")
-
-def slowprint(s):
-    for c in s + '\n' :
-        sys.stdout.write(c)
-        sys.stdout.flush()
-        time.sleep(8. / 100)
-print("\033[95m+-------------------------------------------------+")
-slowprint('''\033[95m|             Welcome To Hackers World            |
-|           Subscribe Our YouTube Channel         |
-| Watch Ours Tutorials For Learn Ethical Hacking  |''')
-print("+-------------------------------------------------+")
-
-input("\n\nPress the enter key to exit : ")
+input("\n\033[92mاضغط Enter للخروج... \033[0m")
