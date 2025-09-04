@@ -3,37 +3,39 @@ import os
 import time
 import sys
 
-# تنظيف الشاشة
+# Clear the terminal
 os.system("clear")
 
-# شعار مبسط
+# Big clear ASCII Logo: HAATANBASIC
 print('''\033[92m
- _   _       _              _                   
-| | | | __ _| |_ ___  _ __ | |__   ___ _ __ ___ 
-| |_| |/ _` | __/ _ \| '_ \| '_ \ / _ \ '__/ __|
-|  _  | (_| | || (_) | | | | | | |  __/ |  \__ \\
-|_| |_|\__,_|\__\___/|_| |_|_| |_|\___|_|  |___/
+██╗  ██╗ █████╗  █████╗ ████████╗ █████╗ ███╗  ██╗██████╗ ███████╗ ██████╗ 
+██║  ██║██╔══██╗██╔══██╗╚══██╔══╝██╔══██╗████╗ ██║██╔══██╗██╔════╝██╔════╝ 
+███████║██║  ██║██║  ╚═╝   ██║   ██║  ██║██╔██╗██║██║  ██║█████╗  ╚█████╗  
+██╔══██║██║  ██║██║  ██╗   ██║   ██║  ██║██║╚████║██║  ██║██╔══╝   ╚═══██╗ 
+██║  ██║╚█████╔╝╚█████╔╝   ██║   ╚█████╔╝██║ ╚███║██████╔╝███████╗██████╔╝ 
+╚═╝  ╚═╝ ╚════╝  ╚════╝    ╚═╝    ╚════╝ ╚═╝  ╚══╝╚═════╝ ╚══════╝╚═════╝  
 
+              \033[96m[ Tool: haatanbasic v2.0 | Developer: hatanhacker ]
 ''')
 
-# طباعة ببطء
+# Slow print function
 def slowprint(s, delay=0.05):
     for c in s + '\n':
         sys.stdout.write(c)
         sys.stdout.flush()
         time.sleep(delay)
 
-# معلومات الأداة
+# Tool info
 print('''\033[96m
 +----------------------------------------+
-|      أداة تثبيت الحزم الأساسية         |
+|      Basic Package Installer Tool      |
 +----------------------------------------+
-|  المطور: hatanhacker     |  الإصدار: 2.0  |
-|         اسم الأداة: haatanbasic        |
+|  Developer: hatanhacker   |  Version: 2.0 |
+|         Tool Name: haatanbasic         |
 +----------------------------------------+
 ''')
 
-# قائمة الحزم
+# Package list
 slowprint('''\033[93m
 [01] python      [02] python2     [03] python-dev
 [04] python3     [05] php         [06] java
@@ -44,40 +46,40 @@ slowprint('''\033[93m
 [19] ruby        [20] macchanger  [21] host
 [22] dnsutils    [23] coreutils''')
 
-# إعداد التخزين في Termux
+# Termux storage instruction
 slowprint('''\033[96m
-[00] الأمر التالي لتفعيل التخزين في Termux:
+[00] To enable storage access in Termux, run:
 termux-setup-storage
 ''')
 
-# اختيار المستخدم
-choice = input("\033[93mهل ترغب في تثبيت جميع الحزم؟ [y/n] : ").lower()
+# User input
+choice = input("\033[93mDo you want to install all packages? [y/n] : ").lower()
 
 if choice != 'y':
-    print("\033[91mتم الإلغاء. لا شيء تم تثبيته.\033[0m")
+    print("\033[91mInstallation cancelled. No changes made.\033[0m")
     sys.exit()
 
-# تحديث النظام
+# Update & upgrade
 os.system("apt update && apt upgrade -y")
 
-# تثبيت الحزم دفعة واحدة
+# List of packages to install
 packages = [
     "python", "python2", "python-dev", "python3", "php", "java", "git",
     "perl", "bash", "nano", "curl", "openssl", "openssh", "wget", "clang",
     "nmap", "w3m", "hydra", "ruby", "macchanger", "host", "dnsutils", "coreutils"
 ]
 
-install_cmd = "apt install -y " + " ".join(packages)
-os.system(install_cmd)
+# Installation command
+os.system("apt install -y " + " ".join(packages))
 
-# تفعيل التخزين في Termux
+# Enable Termux storage
 os.system("termux-setup-storage")
 
-# رسالة ختامية
+# Final message
 print("\n\033[95m+--------------------------------------------------+")
-slowprint('''\033[95m|      تم تثبيت جميع الحزم بنجاح على جهازك        |
-|      شكراً لاستخدامك أداة haatanbasic            |
-|          المطور: hatanhacker                     |''')
+slowprint('''\033[95m|     All packages have been successfully installed |
+|      Thank you for using haatanbasic tool          |
+|               Developer: hatanhacker               |''')
 print("+--------------------------------------------------+")
 
-input("\n\033[92mاضغط Enter للخروج... \033[0m")
+input("\n\033[92mPress Enter to exit... \033[0m")
