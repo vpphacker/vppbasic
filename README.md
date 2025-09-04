@@ -63,11 +63,3 @@ termux-setup-storage.
 
 This will take too much time it's depends on your data connection. 
 
-### Visit on YouTube Channel
-
-https://www.youtube.com/channel/UCIQ5wO7zmPmjnIBm1d_fGKw
-
-For Hacking Videos Subscribe
-
-### My Website
-www.vpphacker.com
