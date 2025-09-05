@@ -9,9 +9,9 @@ os.system("clear")
 # Clear text logo
 print("\033[92m")
 print("=" * 50)
-print(" " * 18 + "HAATANBASIC")
+print(" " * 20 + "HATAN BASIC")
 print("=" * 50 + "\n")
-print("Tool: haatanbasic v2.0")
+print("Tool: hatanbasic v2.0")
 print("Developer: hatanhacker\n")
 
 # Slow print function
@@ -27,7 +27,7 @@ print('''\033[96m
 |      Basic Package Installer Tool      |
 +----------------------------------------+
 |  Developer: hatanhacker   |  Version: 2.0 |
-|         Tool Name: haatanbasic         |
+|         Tool Name: hatanbasic           |
 +----------------------------------------+
 ''')
 
@@ -40,7 +40,8 @@ slowprint('''\033[93m
 [13] openssh     [14] wget        [15] clang
 [16] nmap        [17] w3m         [18] hydra
 [19] ruby        [20] macchanger  [21] host
-[22] dnsutils    [23] coreutils''')
+[22] dnsutils    [23] coreutils
+''')
 
 # Storage access info
 slowprint('''\033[96m
@@ -65,7 +66,7 @@ packages = [
     "nmap", "w3m", "hydra", "ruby", "macchanger", "host", "dnsutils", "coreutils"
 ]
 
-# Install all
+# Install all packages
 os.system("apt install -y " + " ".join(packages))
 
 # Enable Termux storage
@@ -75,28 +76,8 @@ os.system("termux-setup-storage")
 print("\n\033[95m" + "-" * 50)
 slowprint('''\033[95mInstallation complete!
 All selected packages have been successfully installed.
-Thank you for using haatanbasic.
+Thank you for using hatanbasic.
 Developer: hatanhacker''')
 print("-" * 50)
-
-input("\n\033[92mPress Enter to exit... \033[0m")# List of packages to install
-packages = [
-    "python", "python2", "python-dev", "python3", "php", "java", "git",
-    "perl", "bash", "nano", "curl", "openssl", "openssh", "wget", "clang",
-    "nmap", "w3m", "hydra", "ruby", "macchanger", "host", "dnsutils", "coreutils"
-]
-
-# Installation command
-os.system("apt install -y " + " ".join(packages))
-
-# Enable Termux storage
-os.system("termux-setup-storage")
-
-# Final message
-print("\n\033[95m+--------------------------------------------------+")
-slowprint('''\033[95m|     All packages have been successfully installed |
-|      Thank you for using haatanbasic tool          |
-|               Developer: hatanhacker               |''')
-print("+--------------------------------------------------+")
 
 input("\n\033[92mPress Enter to exit... \033[0m")
