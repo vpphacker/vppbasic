@@ -62,12 +62,13 @@ Termux
 
 apt install git
 apt install python
-git clone https://github.com/hatanhacker/hatanbasic.py
-cd hatanbasic.py
+git clone https://github.com/hatanhacker/haatanbasic.py
+cd haatanbasic.py
 chmod +x *
-python hatanbasic.py
+python haatanbasic.py
 
 > Note: The installation process may take some time depending on your internet connection.
+
 
 
 
